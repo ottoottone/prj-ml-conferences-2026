@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Conferences 2026 — ICLR, ICML &amp; NeurIPS Institutional Contributions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <div class="eyebrow">2026 Proceedings · ICLR · ICML · NeurIPS</div>
+        <h1>Institutional &amp; Country Contributions</h1>
+        <p class="subtitle">
+          Fractional author-credit analysis of <strong>20,923 published papers</strong> (120,342 author-slots) across
+          ICLR 2026, ICML 2026, and NeurIPS 2026. Multi-affiliation authors are split equally (<code>1/k</code> per affiliation);
+          each paper sums to exactly <code>1.0</code> across its authors' institutions.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="data/institution_stats_overall.csv" download>Download Institutions CSV</a>
+        <a class="btn btn-secondary" href="data/country_stats_overall.csv" download>Download Countries CSV</a>
+        <a class="btn btn-ghost" href="https://github.com/ottoottone/prj-ml-conferences-2026" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Region Pills & View Tabs -->
+    <section class="top-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-view="institutions" role="tab" aria-selected="true">
+          Institutions <span id="tab-inst-count" class="tab-badge">—</span>
+        </button>
+        <button class="tab" data-view="countries" role="tab" aria-selected="false">
+          Countries &amp; EU-27 <span id="tab-country-count" class="tab-badge">—</span>
+        </button>
+      </div>
+
+      <div class="quick-pills" aria-label="Quick region filters">
+        <span class="pill-label">Quick region:</span>
+        <button class="pill active" data-region="ALL">All</button>
+        <button class="pill pill-eu" data-region="EU27">EU-27</button>
+        <button class="pill" data-region="EUROPE_ALL">All Europe</button>
+        <button class="pill" data-region="EUROPE_NON_EU">Europe (Non-EU)</button>
+        <button class="pill" data-region="CC:US">United States</button>
+        <button class="pill" data-region="CC:CN">China</button>
+        <button class="pill" data-region="CONT:Asia">Asia</button>
+        <button class="pill" data-region="CONT:North America">North America</button>
+      </div>
+    </section>
+
+    <!-- Filters Panel -->
+    <section class="card filters-card">
+      <div class="filters-grid">
+        <div class="filter-group filter-search">
+          <label for="search-input">Search institution, city, or country</label>
+          <input id="search-input" type="search" placeholder="e.g. ETH Zurich, Google, Munich, KAIST, France..." autocomplete="off" />
+        </div>
+
+        <div class="filter-group">
+          <label for="region-select">Country / Region / Bloc</label>
+          <select id="region-select">
+            <option value="ALL">All Countries &amp; Regions</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="type-select">Institution Type</label>
+          <select id="type-select">
+            <option value="ALL">All Types</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-min">
+          <label for="min-papers-input">Min Frac. Papers</label>
+          <input id="min-papers-input" type="number" min="0" step="0.5" value="0" />
+        </div>
+      </div>
+
+      <div class="filters-checks-row">
+        <div class="check-cluster">
+          <span class="cluster-label">Conferences</span>
+          <div id="conf-checks" class="check-pills"></div>
+        </div>
+        <div class="check-cluster">
+          <span class="cluster-label">Tracks</span>
+          <div id="track-checks" class="check-pills"></div>
+        </div>
+        <div class="check-cluster">
+          <span class="cluster-label">Decision Tier</span>
+          <div id="tier-checks" class="check-pills"></div>
+        </div>
+      </div>
+
+      <div class="filters-footer">
+        <div class="toggles">
+          <label class="toggle-item">
+            <input type="checkbox" id="hide-unknown" checked />
+            <span>Hide "Unknown / Unaffiliated"</span>
+          </label>
+          <label class="toggle-item" id="eu-bloc-toggle-wrap" style="display:none;">
+            <input type="checkbox" id="group-eu-bloc" checked />
+            <span><strong>Group EU-27 as a single bloc</strong> (in Countries view)</span>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button id="export-csv-btn" class="btn btn-primary btn-sm">Export Filtered CSV</button>
+          <button id="reset-btn" class="btn btn-secondary btn-sm">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPI Summary -->
+    <section class="kpi-grid" aria-live="polite">
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-1-label">Matching Institutions</div>
+        <div class="kpi-value" id="kpi-1-val">—</div>
+        <div class="kpi-sub" id="kpi-1-sub">Loading dataset…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Filtered Fractional Papers</div>
+        <div class="kpi-value" id="kpi-2-val">—</div>
+        <div class="kpi-sub" id="kpi-2-sub">Share of selected scope</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Weighted Author-Slots</div>
+        <div class="kpi-value" id="kpi-3-val">—</div>
+        <div class="kpi-sub" id="kpi-3-sub">Equal 1/k split per author</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Selected Scope Total Papers</div>
+        <div class="kpi-value" id="kpi-4-val">—</div>
+        <div class="kpi-sub" id="kpi-4-sub">Conference × Track × Tier</div>
+      </div>
+    </section>
+
+    <!-- Institutions Table View -->
+    <section id="view-institutions" class="card table-card">
+      <div class="table-toolbar">
+        <div class="table-info" id="inst-table-info">Loading…</div>
+        <div class="pagination-controls">
+          <label for="page-size-select">Rows:</label>
+          <select id="page-size-select">
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+            <option value="1000">1,000</option>
+            <option value="99999">All</option>
+          </select>
+          <button id="prev-page" class="btn btn-secondary btn-sm">Prev</button>
+          <span id="page-indicator" class="page-indicator">1 / 1</span>
+          <button id="next-page" class="btn btn-secondary btn-sm">Next</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="inst-table">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="sortable" data-sort="name">Institution</th>
+              <th class="sortable" data-sort="country">Country</th>
+              <th class="sortable" data-sort="type">Type</th>
+              <th class="sortable num active-desc" data-sort="fp">Fractional Papers</th>
+              <th class="sortable num" data-sort="share">Share %</th>
+              <th class="sortable num" data-sort="iclr">ICLR</th>
+              <th class="sortable num" data-sort="icml">ICML</th>
+              <th class="sortable num" data-sort="neurips">NeurIPS</th>
+              <th class="sortable num" data-sort="wa">Weighted Authors</th>
+              <th class="sortable num" data-sort="pc">Papers (Any)</th>
+              <th class="sortable num" data-sort="avg">Avg Share/Paper</th>
+            </tr>
+          </thead>
+          <tbody id="inst-tbody">
+            <tr><td colspan="12" class="loading-cell">Loading 2026 conference data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Countries & EU-27 Table View -->
+    <section id="view-countries" class="card table-card" style="display:none;">
+      <div class="table-toolbar">
+        <div class="table-info" id="country-table-info">Countries ranked by fractional paper contribution</div>
+        <div class="hint-text">Click any country row to filter the Institutions tab to that country/bloc.</div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="country-table">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="sortable" data-csort="name">Country / Bloc</th>
+              <th class="sortable" data-csort="continent">Continent</th>
+              <th class="sortable num active-desc" data-csort="fp">Fractional Papers</th>
+              <th class="sortable num" data-csort="share">Share %</th>
+              <th class="sortable num" data-csort="iclr">ICLR</th>
+              <th class="sortable num" data-csort="icml">ICML</th>
+              <th class="sortable num" data-csort="neurips">NeurIPS</th>
+              <th class="sortable num" data-csort="wa">Weighted Authors</th>
+              <th class="sortable num" data-csort="insts">Institutions</th>
+            </tr>
+          </thead>
+          <tbody id="country-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Data sourced from official 2026 virtual conference schedules (<code>iclr.cc</code>, <code>icml.cc</code>, <code>neurips.cc</code>).
+        Affiliations normalized and enriched with <a href="https://ror.org" target="_blank" rel="noopener">ROR v2.17</a> + curated disambiguation rules.
+        EU-27 includes all 27 European Union member states (AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE).
+      </p>
+    </footer>
+  </main>
+
+  <!-- Institution Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Institution</h2>
+          <div id="modal-meta" class="modal-meta"></div>
+        </div>
+        <button id="modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
