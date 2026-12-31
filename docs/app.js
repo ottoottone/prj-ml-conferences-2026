@@ -675,8 +675,90 @@
     $("detail-modal").setAttribute("aria-hidden", "false");
 
     const allDetails = await ensureDetailsLoaded();
-    const det = allDetails[String(instIdx)];
+    const instMap = allDetails.inst || allDetails;
+    const osPapersCatalog = allDetails.papers || [];
+    const det = instMap[String(instIdx)];
     let extra = "";
+
+    // Collapsible card for Oral & Spotlight papers
+    if (det && det.p && det.p.length > 0) {
+      const paperEntries = det.p.map(([pIdx, af, wa]) => {
+        const p = osPapersCatalog[pIdx];
+        return {
+          title: p[0],
+          conf: meta.conf_names[p[1]],
+          tier: meta.tier_names[p[2]],
+          track: meta.track_names[p[3]],
+          url: p[4],
+          numAuthors: p[5],
+          area: p[6],
+          af,
+          wa,
+        };
+      });
+      const oralCount = paperEntries.filter((x) => x.tier === "Oral").length;
+      const spotCount = paperEntries.filter((x) => x.tier === "Spotlight").length;
+      const summaryBadges = [];
+      if (oralCount > 0) summaryBadges.push(`<span class="badge badge-oral">${oralCount} Oral</span>`);
+      if (spotCount > 0) summaryBadges.push(`<span class="badge badge-spotlight">${spotCount} Spotlight</span>`);
+
+      const filterBar =
+        oralCount > 0 && spotCount > 0
+          ? `<div class="os-filter-bar">
+              <button type="button" class="os-filter-btn active" data-os-tier="ALL">All (${paperEntries.length})</button>
+              <button type="button" class="os-filter-btn" data-os-tier="Oral">Oral (${oralCount})</button>
+              <button type="button" class="os-filter-btn" data-os-tier="Spotlight">Spotlight (${spotCount})</button>
+            </div>`
+          : "";
+
+      const rowsHtml = paperEntries
+        .map((x) => {
+          const titleEl = x.url
+            ? `<a href="${escHtml(x.url)}" target="_blank" rel="noopener" class="paper-link">${escHtml(x.title)} ↗</a>`
+            : `<span class="paper-title-plain">${escHtml(x.title)}</span>`;
+          const tierClass = x.tier === "Oral" ? "badge-oral" : "badge-spotlight";
+          const trackNote = x.track !== "Main Conference" ? ` · ${escHtml(x.track)}` : "";
+          const areaNote = x.area ? ` · ${escHtml(x.area)}` : "";
+          return `<tr data-tier="${escHtml(x.tier)}">
+            <td>
+              <div class="paper-row-badges">
+                <span class="badge ${tierClass}">${escHtml(x.tier)}</span>
+                <span class="badge badge-conf">${escHtml(x.conf)} 2026</span>
+                <span class="paper-meta-inline">${trackNote}${areaNote}</span>
+              </div>
+              <div class="paper-row-title">${titleEl}</div>
+            </td>
+            <td class="num" style="white-space:nowrap;">
+              <strong>${fmtNum(x.af, 2)}</strong>
+              <div class="inst-sub">${fmtNum(x.wa, 1)}/${x.numAuthors} auth</div>
+            </td>
+          </tr>`;
+        })
+        .join("");
+
+      extra += `<details class="collapsible-card detail-section">
+        <summary class="collapsible-summary">
+          <div class="collapsible-title-wrap">
+            <span class="collapsible-chevron" aria-hidden="true">▸</span>
+            <span class="collapsible-title">Oral &amp; Spotlight Papers</span>
+            <span class="collapsible-badges">${summaryBadges.join(" ")}</span>
+          </div>
+          <span class="collapsible-hint">Click to expand (${paperEntries.length})</span>
+        </summary>
+        <div class="collapsible-content">
+          ${filterBar}
+          <div class="os-table-wrap">
+            <table class="detail-table os-table">
+              <thead><tr><th>Paper</th><th class="num">Credit</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>`;
+    } else {
+      extra += `<div class="detail-section"><p class="hint-text">No Oral or Spotlight papers for this institution in 2026.</p></div>`;
+    }
+
     if (det && det.r && det.r.length > 0) {
       extra += `<div class="detail-section">
         <h3>Top Primary Research Areas (Fractional Papers)</h3>
@@ -697,7 +779,18 @@
       </div>`;
     }
     const lazyEl = $("modal-lazy");
-    if (lazyEl) lazyEl.innerHTML = extra;
+    if (lazyEl) {
+      lazyEl.innerHTML = extra;
+      lazyEl.querySelectorAll(".os-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.osTier;
+          lazyEl.querySelectorAll(".os-filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          lazyEl.querySelectorAll(".os-table tbody tr").forEach((tr) => {
+            tr.style.display = target === "ALL" || tr.dataset.tier === target ? "" : "none";
+          });
+        });
+      });
+    }
   }
 
   function closeModal() {

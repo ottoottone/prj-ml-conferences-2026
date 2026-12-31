@@ -152,14 +152,66 @@ def main():
             int(r["pc"]),
         ])
 
-    # 4. Separate details JSON (lazy-loaded on row click to keep main page load tiny & instant!)
-    details = {}
+    # 4. Oral & Spotlight papers (deduplicated paper table + per-institution links)
+    os_papers = {}
+    for r in conn.execute("""
+        SELECT paper_id, title, conference, track, decision_tier, paper_url, num_authors, primary_area
+        FROM papers
+        WHERE decision_tier IN ('Oral', 'Spotlight')
+    """):
+        os_papers[r["paper_id"]] = [
+            r["title"],
+            conf_idx[r["conference"]],
+            tier_idx[r["decision_tier"]],
+            track_idx[r["track"]],
+            r["paper_url"] or "",
+            int(r["num_authors"]),
+            r["primary_area"] or "",
+        ]
+
+    # Map paper_id -> compact integer index
+    pid_list = sorted(os_papers.keys())
+    pid_to_idx = {pid: i for i, pid in enumerate(pid_list)}
+    os_papers_compact = [os_papers[pid] for pid in pid_list]
+
+    inst_os_papers = {}
+    for r in conn.execute("""
+        SELECT pic.institution_id, pic.paper_id, pic.author_fraction, pic.weighted_author_count, pic.decision_tier
+        FROM paper_institution_contributions pic
+        WHERE pic.decision_tier IN ('Oral', 'Spotlight')
+        ORDER BY pic.institution_id,
+                 CASE pic.decision_tier WHEN 'Oral' THEN 0 ELSE 1 END,
+                 pic.author_fraction DESC,
+                 pic.paper_id ASC
+    """):
+        iid = r["institution_id"]
+        inst_os_papers.setdefault(iid, []).append([
+            pid_to_idx[r["paper_id"]],
+            round(float(r["author_fraction"]), 4),
+            round(float(r["weighted_author_count"]), 3),
+        ])
+
+    # 5. Separate details JSON (lazy-loaded on row click to keep main page load tiny & instant!)
+    details_by_inst = {}
     for pos, r in enumerate(inst_rows):
         iid = r["institution_id"]
         al = alias_map.get(iid, [])
         ar = area_map.get(iid, [])
-        if al or ar:
-            details[str(pos)] = {"a": al, "r": ar}
+        op = inst_os_papers.get(iid, [])
+        if al or ar or op:
+            rec = {}
+            if al:
+                rec["a"] = al
+            if ar:
+                rec["r"] = ar
+            if op:
+                rec["p"] = op
+            details_by_inst[str(pos)] = rec
+
+    details = {
+        "papers": os_papers_compact,
+        "inst": details_by_inst,
+    }
 
     payload = {
         "meta": {
@@ -196,7 +248,7 @@ def main():
     eu_fp = sum(c[4] for c in cells if institutions[c[0]][5] == 1)
     eu_insts = sum(1 for inst in institutions if inst[5] == 1)
     print(f"Exported {main_json.name}: {main_json.stat().st_size / 1e6:.2f} MB ({len(institutions)} institutions, {len(cells)} cells)")
-    print(f"Exported {details_json.name}: {details_json.stat().st_size / 1e6:.2f} MB ({len(details)} detail records)")
+    print(f"Exported {details_json.name}: {details_json.stat().st_size / 1e6:.2f} MB ({len(details_by_inst)} detail records, {len(os_papers_compact)} oral/spotlight papers)")
     print(f"EU-27 summary: {eu_insts} institutions, {eu_fp:.2f} fractional papers ({100*eu_fp/payload['meta']['total_papers']:.2f}% of all 20,923 papers)")
     conn.close()
 
