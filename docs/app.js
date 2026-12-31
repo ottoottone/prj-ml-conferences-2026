@@ -14,7 +14,7 @@
     minPapers: 0,
     hideUnknown: false,
     groupEuBloc: true,
-    confs: new Set([0, 1, 2]),
+    confs: new Set([0, 1, 2, 3, 4]),
     tracks: new Set([0, 1, 2]),
     tiers: new Set([0, 1, 2]),
     sortBy: "fp",
@@ -281,7 +281,7 @@
     state.type = "ALL";
     state.minPapers = 0;
     state.hideUnknown = false;
-    state.confs = new Set([0, 1, 2]);
+    state.confs = new Set([0, 1, 2, 3, 4]);
     state.tracks = new Set([0, 1, 2]);
     state.tiers = new Set([0, 1, 2]);
     state.page = 1;
@@ -333,6 +333,8 @@
     const waArr = new Float64Array(n);
     const pcArr = new Int32Array(n);
     const iclrArr = new Float64Array(n);
+    const cvprArr = new Float64Array(n);
+    const aclArr = new Float64Array(n);
     const icmlArr = new Float64Array(n);
     const neuripsArr = new Float64Array(n);
 
@@ -346,8 +348,10 @@
       waArr[idx] += c[5];
       pcArr[idx] += c[6];
       if (ci === 0) iclrArr[idx] += fp;
-      else if (ci === 1) icmlArr[idx] += fp;
-      else if (ci === 2) neuripsArr[idx] += fp;
+      else if (ci === 1) cvprArr[idx] += fp;
+      else if (ci === 2) aclArr[idx] += fp;
+      else if (ci === 3) icmlArr[idx] += fp;
+      else if (ci === 4) neuripsArr[idx] += fp;
     }
 
     // 3. Filter institutions & also accumulate country/bloc rollups
@@ -386,6 +390,8 @@
             continent: useEuBloc ? "Europe" : continent,
             fp: 0,
             iclr: 0,
+            cvpr: 0,
+            acl: 0,
             icml: 0,
             neurips: 0,
             wa: 0,
@@ -395,6 +401,8 @@
         }
         crec.fp += fp;
         crec.iclr += iclrArr[idx];
+        crec.cvpr += cvprArr[idx];
+        crec.acl += aclArr[idx];
         crec.icml += icmlArr[idx];
         crec.neurips += neuripsArr[idx];
         crec.wa += waArr[idx];
@@ -424,6 +432,8 @@
         fp,
         share: scopePapers > 0 ? (100 * fp) / scopePapers : 0,
         iclr: iclrArr[idx],
+        cvpr: cvprArr[idx],
+        acl: aclArr[idx],
         icml: icmlArr[idx],
         neurips: neuripsArr[idx],
         wa: waArr[idx],
@@ -521,7 +531,7 @@
     $("next-page").disabled = state.page >= totalPages;
 
     if (slice.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" class="loading-cell">No matching institutions. Try loosening filters or resetting.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="14" class="loading-cell">No matching institutions. Try loosening filters or resetting.</td></tr>`;
       return;
     }
 
@@ -542,6 +552,8 @@
         <td class="num"><div class="fp-cell"><div class="bar-wrap"><div class="bar-fill" style="width:${barW.toFixed(1)}%"></div></div><span class="fp-num">${fmtNum(r.fp, 2)}</span></div></td>
         <td class="num">${fmtNum(r.share, 2)}%</td>
         <td class="num">${r.iclr > 0 ? fmtNum(r.iclr, 2) : "—"}</td>
+        <td class="num">${r.cvpr > 0 ? fmtNum(r.cvpr, 2) : "—"}</td>
+        <td class="num">${r.acl > 0 ? fmtNum(r.acl, 2) : "—"}</td>
         <td class="num">${r.icml > 0 ? fmtNum(r.icml, 2) : "—"}</td>
         <td class="num">${r.neurips > 0 ? fmtNum(r.neurips, 2) : "—"}</td>
         <td class="num">${fmtNum(r.wa, 1)}</td>
@@ -562,7 +574,7 @@
     $("country-table-info").textContent = `${fmtInt(rows.length)} countries / blocs matching current scope`;
 
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="10" class="loading-cell">No matching countries.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" class="loading-cell">No matching countries.</td></tr>`;
       return;
     }
 
@@ -578,6 +590,8 @@
           <td class="num"><div class="fp-cell"><div class="bar-wrap"><div class="bar-fill" style="width:${barW.toFixed(1)}%"></div></div><span class="fp-num">${fmtNum(r.fp, 2)}</span></div></td>
           <td class="num">${fmtNum(r.share, 2)}%</td>
           <td class="num">${fmtNum(r.iclr, 2)}</td>
+          <td class="num">${fmtNum(r.cvpr, 2)}</td>
+          <td class="num">${fmtNum(r.acl, 2)}</td>
           <td class="num">${fmtNum(r.icml, 2)}</td>
           <td class="num">${fmtNum(r.neurips, 2)}</td>
           <td class="num">${fmtNum(r.wa, 1)}</td>
@@ -809,13 +823,15 @@
       filename = `ml_2026_institutions_${state.region.replace(/[^a-zA-Z0-9_-]/g, "_")}.csv`;
       lines.push(
         ["rank", "institution", "country", "country_code", "is_eu27", "continent", "city", "type",
-         "fractional_papers", "share_pct", "iclr_fractional_papers", "icml_fractional_papers", "neurips_fractional_papers",
+         "fractional_papers", "share_pct", "iclr_fractional_papers", "cvpr_fractional_papers", "acl_fractional_papers",
+         "icml_fractional_papers", "neurips_fractional_papers",
          "weighted_authors", "papers_any_author", "avg_share_per_paper", "ror_id"].join(",")
       );
       currentInstRows.forEach((r, i) => {
         lines.push([
           i + 1, r.name, r.country, r.cc, r.isEu ? 1 : 0, r.continent, r.city, r.type,
-          r.fp.toFixed(4), r.share.toFixed(4), r.iclr.toFixed(4), r.icml.toFixed(4), r.neurips.toFixed(4),
+          r.fp.toFixed(4), r.share.toFixed(4), r.iclr.toFixed(4), r.cvpr.toFixed(4), r.acl.toFixed(4),
+          r.icml.toFixed(4), r.neurips.toFixed(4),
           r.wa.toFixed(4), r.pc, r.avg.toFixed(4), r.ror ? `https://ror.org/${r.ror}` : "",
         ].map(csvEsc).join(","));
       });
@@ -823,12 +839,13 @@
       filename = `ml_2026_countries_${state.region.replace(/[^a-zA-Z0-9_-]/g, "_")}.csv`;
       lines.push(
         ["rank", "country_or_bloc", "code", "is_eu27", "continent", "fractional_papers", "share_pct",
-         "iclr_fractional_papers", "icml_fractional_papers", "neurips_fractional_papers", "weighted_authors", "num_institutions"].join(",")
+         "iclr_fractional_papers", "cvpr_fractional_papers", "acl_fractional_papers",
+         "icml_fractional_papers", "neurips_fractional_papers", "weighted_authors", "num_institutions"].join(",")
       );
       currentCountryRows.forEach((r, i) => {
         lines.push([
           i + 1, r.name, r.cc, r.isEu ? 1 : 0, r.continent, r.fp.toFixed(4), r.share.toFixed(4),
-          r.iclr.toFixed(4), r.icml.toFixed(4), r.neurips.toFixed(4), r.wa.toFixed(4), r.insts,
+          r.iclr.toFixed(4), r.cvpr.toFixed(4), r.acl.toFixed(4), r.icml.toFixed(4), r.neurips.toFixed(4), r.wa.toFixed(4), r.insts,
         ].map(csvEsc).join(","));
       });
     }

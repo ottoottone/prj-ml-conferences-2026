@@ -45,15 +45,15 @@ def strip_the(key: str) -> str:
 # canonical_name -> {country, country_code, continent, city, institution_type, ror_id}
 # ---------------------------------------------------------------------------
 CURATED_METADATA = {
-    # Major AI / Tech Companies (consolidating research labs under parent company)
-    "Google": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Mountain View", "institution_type": "company", "ror_id": "https://ror.org/00njsd438"},
-    "Microsoft": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Redmond", "institution_type": "company", "ror_id": "https://ror.org/00d0nc645"},
-    "Meta": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Menlo Park", "institution_type": "company", "ror_id": "https://ror.org/02z5nhe11"},
-    "NVIDIA": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Santa Clara", "institution_type": "company", "ror_id": "https://ror.org/03krj2y94"},
-    "Amazon": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Seattle", "institution_type": "company", "ror_id": "https://ror.org/04mv4n011"},
-    "Apple": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Cupertino", "institution_type": "company", "ror_id": "https://ror.org/0586d6x90"},
-    "IBM": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Armonk", "institution_type": "company", "ror_id": "https://ror.org/05hh8d621"},
-    "Adobe": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Jose", "institution_type": "company", "ror_id": "https://ror.org/0409b4m38"},
+    # Major AI / Tech Companies (consolidating research labs under parent company; multi-office global orgs marked accordingly)
+    "Google": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Mountain View)", "institution_type": "company", "ror_id": "https://ror.org/00njsd438"},
+    "Microsoft": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Redmond)", "institution_type": "company", "ror_id": "https://ror.org/00d0nc645"},
+    "Meta": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Menlo Park)", "institution_type": "company", "ror_id": "https://ror.org/02z5nhe11"},
+    "NVIDIA": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Santa Clara)", "institution_type": "company", "ror_id": "https://ror.org/03krj2y94"},
+    "Amazon": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Seattle)", "institution_type": "company", "ror_id": "https://ror.org/04mv4n011"},
+    "Apple": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Cupertino)", "institution_type": "company", "ror_id": "https://ror.org/0586d6x90"},
+    "IBM": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: Armonk)", "institution_type": "company", "ror_id": "https://ror.org/05hh8d621"},
+    "Adobe": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Multiple locations (HQ: San Jose)", "institution_type": "company", "ror_id": "https://ror.org/0409b4m38"},
     "OpenAI": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Francisco", "institution_type": "company", "ror_id": "https://ror.org/05wx9n238"},
     "Anthropic": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Francisco", "institution_type": "company", "ror_id": None},
     "Scale AI": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Francisco", "institution_type": "company", "ror_id": None},
@@ -95,11 +95,11 @@ CURATED_METADATA = {
     "Preferred Networks": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Tokyo", "institution_type": "company", "ror_id": None},
     "CyberAgent": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Tokyo", "institution_type": "company", "ror_id": None},
     # Chinese Tech Companies
-    "Alibaba Group": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Hangzhou", "institution_type": "company", "ror_id": "https://ror.org/00k64t622"},
-    "ByteDance": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "company", "ror_id": "https://ror.org/04g2k5f21"},
-    "Tencent": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Shenzhen", "institution_type": "company", "ror_id": "https://ror.org/00hh1e206"},
-    "Huawei": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Shenzhen", "institution_type": "company", "ror_id": "https://ror.org/00cmhce21"},
-    "Baidu": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "company", "ror_id": "https://ror.org/03vs0ap09"},
+    "Alibaba Group": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Hangzhou)", "institution_type": "company", "ror_id": "https://ror.org/00k64t622"},
+    "ByteDance": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Beijing)", "institution_type": "company", "ror_id": "https://ror.org/04g2k5f21"},
+    "Tencent": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Shenzhen)", "institution_type": "company", "ror_id": "https://ror.org/00hh1e206"},
+    "Huawei": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Shenzhen)", "institution_type": "company", "ror_id": "https://ror.org/00cmhce21"},
+    "Baidu": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Beijing)", "institution_type": "company", "ror_id": "https://ror.org/03vs0ap09"},
     "Ant Group": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Hangzhou", "institution_type": "company", "ror_id": None},
     "Kuaishou": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "company", "ror_id": None},
     "Meituan": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "company", "ror_id": None},
@@ -131,27 +131,29 @@ CURATED_METADATA = {
     "Beijing Institute for General Artificial Intelligence": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "research_institute", "ror_id": None},
     "Shanghai Innovation Institute": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Shanghai", "institution_type": "research_institute", "ror_id": None},
     "Zhongguancun Academy": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "research_institute", "ror_id": None},
-    "Chinese Academy of Sciences": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "research_institute", "ror_id": "https://ror.org/034t30j35"},
+    "Chinese Academy of Sciences": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (HQ: Beijing)", "institution_type": "research_institute", "ror_id": "https://ror.org/034t30j35"},
     "University of Chinese Academy of Sciences": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "education", "ror_id": "https://ror.org/05qbk4x57"},
     "Mila - Quebec AI Institute": {"country": "Canada", "country_code": "CA", "continent": "North America", "city": "Montreal", "institution_type": "research_institute", "ror_id": "https://ror.org/05c22rx21"},
     "Vector Institute": {"country": "Canada", "country_code": "CA", "continent": "North America", "city": "Toronto", "institution_type": "research_institute", "ror_id": "https://ror.org/043a77671"},
     "Amii (Alberta Machine Intelligence Institute)": {"country": "Canada", "country_code": "CA", "continent": "North America", "city": "Edmonton", "institution_type": "research_institute", "ror_id": None},
     "Allen Institute for AI": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Seattle", "institution_type": "nonprofit", "ror_id": "https://ror.org/00w5sch96"},
-    "Inria": {"country": "France", "country_code": "FR", "continent": "Europe", "city": "Rocquencourt", "institution_type": "research_institute", "ror_id": "https://ror.org/02kvxyf05"},
-    "CNRS": {"country": "France", "country_code": "FR", "continent": "Europe", "city": "Paris", "institution_type": "research_institute", "ror_id": "https://ror.org/02feahw73"},
-    "Max Planck Society": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Munich", "institution_type": "research_institute", "ror_id": "https://ror.org/01hhn8329"},
+    "Inria": {"country": "France", "country_code": "FR", "continent": "Europe", "city": "Multiple locations (HQ: Paris)", "institution_type": "research_institute", "ror_id": "https://ror.org/02kvxyf05"},
+    "CNRS": {"country": "France", "country_code": "FR", "continent": "Europe", "city": "Multiple locations (HQ: Paris)", "institution_type": "research_institute", "ror_id": "https://ror.org/02feahw73"},
+    "Max Planck Society": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Multiple locations (HQ: Munich)", "institution_type": "research_institute", "ror_id": "https://ror.org/01hhn8329"},
     "CISPA Helmholtz Center for Information Security": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Saarbrücken", "institution_type": "research_institute", "ror_id": "https://ror.org/02njgxr09"},
-    "ELLIS Institute": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Tübingen", "institution_type": "research_institute", "ror_id": None},
-    "RIKEN": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Wako", "institution_type": "research_institute", "ror_id": "https://ror.org/01sjwvz98"},
+    "ELLIS Institute Tübingen": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Tübingen", "institution_type": "research_institute", "ror_id": None},
+    "ELLIS Institute Finland": {"country": "Finland", "country_code": "FI", "continent": "Europe", "city": "Helsinki", "institution_type": "research_institute", "ror_id": None},
+    "ELLIS Unit Linz": {"country": "Austria", "country_code": "AT", "continent": "Europe", "city": "Linz", "institution_type": "research_institute", "ror_id": None},
+    "RIKEN": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Multiple locations (HQ: Wako)", "institution_type": "research_institute", "ror_id": "https://ror.org/01sjwvz98"},
     "A*STAR": {"country": "Singapore", "country_code": "SG", "continent": "Asia", "city": "Singapore", "institution_type": "government", "ror_id": "https://ror.org/036wvzt09"},
     "Alan Turing Institute": {"country": "United Kingdom", "country_code": "GB", "continent": "Europe", "city": "London", "institution_type": "research_institute", "ror_id": "https://ror.org/035ytYM25"},
     "Technology Innovation Institute": {"country": "United Arab Emirates", "country_code": "AE", "continent": "Asia", "city": "Abu Dhabi", "institution_type": "research_institute", "ror_id": "https://ror.org/0438g2679"},
     "Flatiron Institute": {"country": "United States", "country_code": "US", "continent": "North America", "city": "New York", "institution_type": "research_institute", "ror_id": "https://ror.org/00sek7e12"},
     "Broad Institute": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Cambridge", "institution_type": "nonprofit", "ror_id": "https://ror.org/05a0ya142"},
-    "CSIRO": {"country": "Australia", "country_code": "AU", "continent": "Oceania", "city": "Canberra", "institution_type": "government", "ror_id": "https://ror.org/03qn8fb07"},
-    "DFKI": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Kaiserslautern", "institution_type": "research_institute", "ror_id": "https://ror.org/01ayc5b57"},
-    "Fraunhofer Society": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Munich", "institution_type": "research_institute", "ror_id": "https://ror.org/05hkkdn48"},
-    "Helmholtz Association": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Berlin", "institution_type": "research_institute", "ror_id": "https://ror.org/0281dp749"},
+    "CSIRO": {"country": "Australia", "country_code": "AU", "continent": "Oceania", "city": "Multiple locations (HQ: Canberra)", "institution_type": "government", "ror_id": "https://ror.org/03qn8fb07"},
+    "DFKI": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Multiple locations (HQ: Kaiserslautern)", "institution_type": "research_institute", "ror_id": "https://ror.org/01ayc5b57"},
+    "Fraunhofer Society": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Multiple locations (HQ: Munich)", "institution_type": "research_institute", "ror_id": "https://ror.org/05hkkdn48"},
+    "Helmholtz Association": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Multiple locations (HQ: Berlin)", "institution_type": "research_institute", "ror_id": "https://ror.org/0281dp749"},
     "Istituto Italiano di Tecnologia": {"country": "Italy", "country_code": "IT", "continent": "Europe", "city": "Genoa", "institution_type": "research_institute", "ror_id": "https://ror.org/042t93s57"},
     "Idiap Research Institute": {"country": "Switzerland", "country_code": "CH", "continent": "Europe", "city": "Martigny", "institution_type": "research_institute", "ror_id": "https://ror.org/05932h694"},
     "ISTA (Institute of Science and Technology Austria)": {"country": "Austria", "country_code": "AT", "continent": "Europe", "city": "Klosterneuburg", "institution_type": "education", "ror_id": "https://ror.org/03gnh5541"},
@@ -163,7 +165,7 @@ CURATED_METADATA = {
     "University of Science and Technology of China": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Hefei", "institution_type": "education", "ror_id": "https://ror.org/04c4dkn09"},
     "Fudan University": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Shanghai", "institution_type": "education", "ror_id": "https://ror.org/013q1eq08"},
     "Nanjing University": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Nanjing", "institution_type": "education", "ror_id": "https://ror.org/01rxvg760"},
-    "Harbin Institute of Technology": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Harbin", "institution_type": "education", "ror_id": "https://ror.org/01yqg2h08"},
+    "Harbin Institute of Technology": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Multiple locations (Harbin / Shenzhen / Weihai)", "institution_type": "education", "ror_id": "https://ror.org/01yqg2h08"},
     "Beihang University": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "education", "ror_id": "https://ror.org/00wk2mp56"},
     "Renmin University of China": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "education", "ror_id": "https://ror.org/041pakw92"},
     "Huazhong University of Science and Technology": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Wuhan", "institution_type": "education", "ror_id": "https://ror.org/00p991c53"},
@@ -394,7 +396,21 @@ CURATED_METADATA = {
     "Zuse Institute Berlin": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Berlin", "institution_type": "research_institute", "ror_id": "https://ror.org/02hdfes51"},
     "University of Freiburg": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Freiburg", "institution_type": "education", "ror_id": "https://ror.org/0245cg223"},
     "University of Potsdam": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Potsdam", "institution_type": "education", "ror_id": "https://ror.org/03bnmw459"},
-    "OpenEuroLLM": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Tübingen", "institution_type": "research_institute", "ror_id": None},
+    "OpenEuroLLM": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Multiple locations (EU)", "institution_type": "research_institute", "ror_id": None},
+    "Institute of Science Tokyo": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Tokyo", "institution_type": "education", "ror_id": "https://ror.org/0112mx960"},
+    "Hanyang University": {"country": "South Korea", "country_code": "KR", "continent": "Asia", "city": "Seoul", "institution_type": "education", "ror_id": "https://ror.org/046865y68"},
+    "Ben-Gurion University of the Negev": {"country": "Israel", "country_code": "IL", "continent": "Asia", "city": "Beersheba", "institution_type": "education", "ror_id": "https://ror.org/05tkyf982"},
+    "Horizon Robotics": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Beijing", "institution_type": "company", "ror_id": "https://ror.org/02b4b0p81"},
+    "Cerebras Systems": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Sunnyvale", "institution_type": "company", "ror_id": None},
+    "Mitsubishi Electric": {"country": "Japan", "country_code": "JP", "continent": "Asia", "city": "Multiple locations (HQ: Tokyo)", "institution_type": "company", "ror_id": "https://ror.org/033357g95"},
+    "Aleph Alpha": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Heidelberg", "institution_type": "company", "ror_id": None},
+    "AgiBot": {"country": "China", "country_code": "CN", "continent": "Asia", "city": "Shanghai", "institution_type": "company", "ror_id": None},
+    "Patronus AI": {"country": "United States", "country_code": "US", "continent": "North America", "city": "New York", "institution_type": "company", "ror_id": None},
+    "Disney Research Studios": {"country": "Switzerland", "country_code": "CH", "continent": "Europe", "city": "Zurich", "institution_type": "company", "ror_id": None},
+    "Liquid AI": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Cambridge", "institution_type": "company", "ror_id": None},
+    "Transluce": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Francisco", "institution_type": "nonprofit", "ror_id": None},
+    "Capital Fund Management": {"country": "France", "country_code": "FR", "continent": "Europe", "city": "Paris", "institution_type": "company", "ror_id": None},
+    "Skywork AI": {"country": "Singapore", "country_code": "SG", "continent": "Asia", "city": "Singapore", "institution_type": "company", "ror_id": None},
 }
 
 # ---------------------------------------------------------------------------
@@ -564,7 +580,7 @@ _add_aliases("Kuaishou", [
 ])
 _add_aliases("Meituan", ["Meituan", "Meituan Inc", "Meituan Research", "Meituan Dianping", "Meituan AI", "LongCat Team"])
 _add_aliases("Xiaomi", ["Xiaomi", "Xiaomi Corporation", "Xiaomi Inc", "Xiaomi AI Lab", "Xiaomi EV", "Xiaomi Auto", "Xiaomi Research", "Xiaomi Group"])
-_add_aliases("JD.com", ["JD.com", "JD", "JD Explore Academy", "JD AI Research", "JD Logistics", "JD Retail", "JD Health", "JD.COM", "JD Technology"])
+_add_aliases("JD.com", ["JD.com", "JD", "Jingdong", "Jingdong (China)", "JD Explore Academy", "JD AI Research", "JD Logistics", "JD Retail", "JD Health", "JD.COM", "JD Technology"])
 _add_aliases("Xiaohongshu", ["Xiaohongshu", "Xiaohongshu Inc", "RedNote", "XiaoHongShu", "Xiaohongshu Technology", "RED", "REDnote"])
 _add_aliases("SenseTime", ["SenseTime", "Sensetime", "SenseTime Research", "SenseTime Group", "SenseTime Technology", "SenseAuto", "SenseTime International"])
 _add_aliases("OPPO", [
@@ -662,7 +678,9 @@ _add_aliases("CISPA Helmholtz Center for Information Security", [
     "CISPA", "CISPA Helmholtz Center for Information Security",
     "CISPA - Helmholtz Center for Information Security",
 ])
-_add_aliases("ELLIS Institute", ["ELLIS", "ELLIS Institute", "ELLIS Institute Tübingen", "ELLIS Unit", "ELLIS Unit Linz"])
+_add_aliases("ELLIS Institute Tübingen", ["ELLIS", "ELLIS Institute", "ELLIS Institute Tübingen", "ELLIS Institute Tuebingen", "ELLIS Unit"])
+_add_aliases("ELLIS Institute Finland", ["ELLIS Institute Finland", "ELLIS Finland"])
+_add_aliases("ELLIS Unit Linz", ["ELLIS Unit Linz"])
 _add_aliases("RIKEN", ["RIKEN", "RIKEN AIP", "RIKEN Center for Advanced Intelligence Project", "RIKEN-AIP"])
 _add_aliases("A*STAR", [
     "A*STAR", "ASTAR", "Agency for Science, Technology and Research",
@@ -922,7 +940,7 @@ _add_aliases("EPFL", [
     "Swiss Federal Institute of Technology in Lausanne",
 ])
 _add_aliases("Technical University of Munich", [
-    "Technical University of Munich", "Technische Universität München", "Technische Universitat Munchen",
+    "Technical University of Munich", "Technical University Munich", "Technische Universität München", "Technische Universitat Munchen",
     "TU Munich", "TUM", "TU München", "Munich Center for Machine Learning",
 ])
 CURATED_ALIASES.pop(norm_key("Munich Center for Machine Learning"), None)
@@ -1102,7 +1120,23 @@ _add_aliases("China Mobile", ["China Mobile Communications Group Co., Ltd", "Chi
 _add_aliases("China Telecom", ["China Telecom Corporation Ltd. Data&AI Technology Company"])
 _add_aliases("Rutgers University", ["Rutgers University, Newark", "Rutgers University - Newark"])
 _add_aliases("CISPA Helmholtz Center for Information Security", ["SprintML"])
-_add_aliases("ELLIS Institute", ["ELLIS Institute Tuebingen"])
+_add_aliases("Institute of Science Tokyo", ["Institute of Science Tokyo", "Tokyo Institute of Technology", "Tokyo Tech"])
+_add_aliases("Hanyang University", ["Hanyang University", "Hanyang Universty"])
+_add_aliases("Ben-Gurion University of the Negev", ["Ben-Gurion University of the Negev", "Ben Gurion University", "Ben-Gurion University"])
+_add_aliases("Horizon Robotics", ["Horizon Robotics", "Horizon Robotics (China)"])
+_add_aliases("Cerebras Systems", ["Cerebras Systems", "Cerebras Systems (United States)", "Cerebras"])
+_add_aliases("Mitsubishi Electric", ["Mitsubishi Electric", "Mitsubishi Electric Research Laboratories", "Mitsubishi Electric Research Laboratories (United States)", "MERL"])
+_add_aliases("Toyota", ["Woven by Toyota"])
+_add_aliases("Aleph Alpha", ["Aleph Alpha"])
+_add_aliases("AgiBot", ["AgiBot"])
+_add_aliases("Patronus AI", ["Patronus AI"])
+_add_aliases("Disney Research Studios", ["Disney Research Studios"])
+_add_aliases("Liquid AI", ["Liquid AI"])
+_add_aliases("Transluce", ["Transluce"])
+_add_aliases("Capital Fund Management", ["Capital Fund Management"])
+_add_aliases("Skywork AI", ["Skywork AI"])
+_add_aliases("Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)", ["Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)"])
+_add_aliases("Unknown / Unaffiliated", ["University"])
 _add_aliases("Chinese Academy of Sciences", ["Shenzhen Institutes of Advanced Technology", "Shenzhen Institute of Advanced Technology", "Shenyang Institute of Automation", "Academy of Mathematics and Systems Science", "Institute of Software"])
 _add_aliases("Unknown / Unaffiliated", ["Department of Computer Science", "Electrical Engineering & Computer Science Department", "AXXX"])
 
@@ -1449,6 +1483,26 @@ class AffiliationResolver:
         self.cache_fragment[cache_key] = res
         return res
 
+    def _canonicalize_ror_hit(self, ror_hit):
+        """Map a ROR record through CURATED_ALIASES and REGEX_CANONICAL_RULES (including after stripping '(Country)' suffixes)."""
+        cname_raw = ror_hit["canonical_name"]
+        candidates = [cname_raw]
+        no_paren = re.sub(r"\s*\([^)]*\)\s*$", "", cname_raw).strip()
+        if no_paren and no_paren != cname_raw:
+            candidates.append(no_paren)
+        for cand in candidates:
+            ck = norm_key(cand)
+            if ck in CURATED_ALIASES:
+                cname = CURATED_ALIASES[ck]
+                return (cname, self._get_curated_meta(cname), "ror_to_curated")
+            if strip_the(ck) in CURATED_ALIASES:
+                cname = CURATED_ALIASES[strip_the(ck)]
+                return (cname, self._get_curated_meta(cname), "ror_to_curated")
+            for pat, cname in REGEX_CANONICAL_RULES:
+                if pat.search(cand):
+                    return (cname, self._get_curated_meta(cname), "ror_to_curated")
+        return None
+
     def _resolve_single_uncached(self, frag: str, k: str, allow_fuzzy: bool):
         # 1. Curated exact alias
         if k in CURATED_ALIASES:
@@ -1459,8 +1513,7 @@ class AffiliationResolver:
             cname = CURATED_ALIASES[k_nothe]
             return (cname, self._get_curated_meta(cname), "curated_exact")
 
-        # 2. Exact ROR match (before regex, except corporate labs/CAS)
-        # First check regex rules for corporate labs & CAS institutes so "Microsoft Research" -> "Microsoft"
+        # 2. Check regex rules for corporate labs & CAS institutes so "Microsoft Research" -> "Microsoft"
         for pat, cname in REGEX_CANONICAL_RULES:
             if pat.search(frag):
                 return (cname, self._get_curated_meta(cname), "curated_regex")
@@ -1468,11 +1521,9 @@ class AffiliationResolver:
         # 3. Exact ROR match
         ror_hit = self.ror.lookup_exact(frag)
         if ror_hit:
-            # Check if the ROR canonical name itself maps to a curated canonical name
-            rc_k = norm_key(ror_hit["canonical_name"])
-            if rc_k in CURATED_ALIASES:
-                cname = CURATED_ALIASES[rc_k]
-                return (cname, self._get_curated_meta(cname), "ror_to_curated")
+            cur = self._canonicalize_ror_hit(ror_hit)
+            if cur:
+                return cur
             return (ror_hit["canonical_name"], ror_hit, "ror_exact")
 
         # 4. Try stripping parenthetical annotations like "(USA)", "(China)", "(PKU)", or trailing "- City" / "City"
@@ -1524,28 +1575,25 @@ class AffiliationResolver:
                     return (cname, self._get_curated_meta(cname), "curated_variant_regex")
             rh = self.ror.lookup_exact(v)
             if rh:
-                rc_k = norm_key(rh["canonical_name"])
-                if rc_k in CURATED_ALIASES:
-                    cname = CURATED_ALIASES[rc_k]
-                    return (cname, self._get_curated_meta(cname), "ror_variant_curated")
+                cur = self._canonicalize_ror_hit(rh)
+                if cur:
+                    return (cur[0], cur[1], "ror_variant_curated")
                 return (rh["canonical_name"], rh, "ror_variant")
 
         # 5. Controlled fuzzy ROR match
         if allow_fuzzy:
             rf = self.ror.lookup_fuzzy(frag, threshold=95.0)
             if rf:
-                rc_k = norm_key(rf["canonical_name"])
-                if rc_k in CURATED_ALIASES:
-                    cname = CURATED_ALIASES[rc_k]
-                    return (cname, self._get_curated_meta(cname), "ror_fuzzy_curated")
+                cur = self._canonicalize_ror_hit(rf)
+                if cur:
+                    return (cur[0], cur[1], "ror_fuzzy_curated")
                 return (rf["canonical_name"], rf, "ror_fuzzy")
             if no_paren and no_paren != frag:
                 rf2 = self.ror.lookup_fuzzy(no_paren, threshold=95.0)
                 if rf2:
-                    rc_k = norm_key(rf2["canonical_name"])
-                    if rc_k in CURATED_ALIASES:
-                        cname = CURATED_ALIASES[rc_k]
-                        return (cname, self._get_curated_meta(cname), "ror_fuzzy_curated")
+                    cur = self._canonicalize_ror_hit(rf2)
+                    if cur:
+                        return (cur[0], cur[1], "ror_fuzzy_curated")
                     return (rf2["canonical_name"], rf2, "ror_fuzzy")
 
         return None
@@ -1676,10 +1724,9 @@ class AffiliationResolver:
                 return [(s, cname, self._get_curated_meta(cname), "curated_exact")]
             rh = self.ror.lookup_exact(s)
             if rh:
-                rc_k = norm_key(rh["canonical_name"])
-                if rc_k in CURATED_ALIASES:
-                    cname = CURATED_ALIASES[rc_k]
-                    return [(s, cname, self._get_curated_meta(cname), "ror_to_curated")]
+                cur = self._canonicalize_ror_hit(rh)
+                if cur:
+                    return [(s, cur[0], cur[1], cur[2])]
                 return [(s, rh["canonical_name"], rh, "ror_exact")]
 
         # Step 2: Split on strong separators: ;, ||, |, ->, newline, " / "

@@ -1,11 +1,11 @@
-# ML Conferences 2026 — ICLR, ICML & NeurIPS Institutional Contributions
+# AI & ML Conferences 2026 — ICLR, CVPR, ACL, ICML & NeurIPS Institutional Contributions
 
-Interactive explorer and reproducible data pipeline for all **20,923 published proceedings papers** (120,342 author-slots) across **ICLR 2026**, **ICML 2026**, and **NeurIPS 2026**.
+Interactive explorer and reproducible data pipeline for all **27,164 published proceedings papers** (160,627 author-slots) across **ICLR 2026**, **CVPR 2026**, **ACL 2026**, **ICML 2026**, and **NeurIPS 2026**.
 
 **Live Webpage (GitHub Pages):** https://ottoottone.github.io/prj-ml-conferences-2026/
 
 ## Methodology
-- **Sources**: Official 2026 virtual conference schedules (`iclr.cc`, `icml.cc`, `neurips.cc`), deduplicated across Oral+Poster duplicate entries and restricted to official proceedings tracks (Main Conference, Position Paper Track, Evaluations & Datasets Track).
+- **Sources**: Official 2026 conference schedules & proceedings (`iclr.cc`, `icml.cc`, `neurips.cc`, `cvpr.thecvf.com`, `2026.aclweb.org/program/accepted_papers/`, ACL Anthology) enriched with OpenAlex (`S4306417987` for CVPR 2026, `S4306420508` for ACL 2026), deduplicated across Oral+Poster duplicate entries and restricted to official proceedings tracks.
 - **Affiliation Normalization & Metadata**: All 11,560 unique raw affiliation strings were cleaned, split across multi-affiliation delimiters, and mapped against **ROR v2.17** plus curated ML institution/corporate-lab disambiguation rules, enriching 92.1% of author-slots with country, ISO-2 code, EU-27 membership, continent, city, institution type, and ROR ID.
 - **Fractional Author Credit**:
   - Authors with $k$ distinct canonical affiliations are split equally ($1/k$ per affiliation; e.g., $0.5$ for 2, $0.333$ for 3).

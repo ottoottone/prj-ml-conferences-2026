@@ -29,7 +29,7 @@ def main():
         "SELECT conference_id, conference_name, full_name, year, location_city, location_country, start_date, end_date, website_url FROM conferences ORDER BY start_date"
     ).fetchall()]
 
-    conf_names = ["ICLR", "ICML", "NeurIPS"]
+    conf_names = ["ICLR", "CVPR", "ACL", "ICML", "NeurIPS"]
     track_names = ["Main Conference", "Evaluations & Datasets Track", "Position Paper Track"]
     tier_names = ["Oral", "Spotlight", "Poster"]
     conf_idx = {v: i for i, v in enumerate(conf_names)}
@@ -249,7 +249,7 @@ def main():
     eu_insts = sum(1 for inst in institutions if inst[5] == 1)
     print(f"Exported {main_json.name}: {main_json.stat().st_size / 1e6:.2f} MB ({len(institutions)} institutions, {len(cells)} cells)")
     print(f"Exported {details_json.name}: {details_json.stat().st_size / 1e6:.2f} MB ({len(details_by_inst)} detail records, {len(os_papers_compact)} oral/spotlight papers)")
-    print(f"EU-27 summary: {eu_insts} institutions, {eu_fp:.2f} fractional papers ({100*eu_fp/payload['meta']['total_papers']:.2f}% of all 20,923 papers)")
+    print(f"EU-27 summary: {eu_insts} institutions, {eu_fp:.2f} fractional papers ({100*eu_fp/payload['meta']['total_papers']:.2f}% of all {payload['meta']['total_papers']:,} papers)")
     conn.close()
 
 
