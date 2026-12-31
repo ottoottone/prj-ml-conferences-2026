@@ -12,7 +12,7 @@
     region: "ALL",        // ALL | EU27 | EUROPE_ALL | EUROPE_NON_EU | CONT:<name> | CC:<code>
     type: "ALL",
     minPapers: 0,
-    hideUnknown: true,
+    hideUnknown: false,
     groupEuBloc: true,
     confs: new Set([0, 1, 2]),
     tracks: new Set([0, 1, 2]),
@@ -280,7 +280,7 @@
     state.region = "ALL";
     state.type = "ALL";
     state.minPapers = 0;
-    state.hideUnknown = true;
+    state.hideUnknown = false;
     state.confs = new Set([0, 1, 2]);
     state.tracks = new Set([0, 1, 2]);
     state.tiers = new Set([0, 1, 2]);
@@ -290,7 +290,7 @@
     $("region-select").value = "ALL";
     $("type-select").value = "ALL";
     $("min-papers-input").value = "0";
-    $("hide-unknown").checked = true;
+    $("hide-unknown").checked = false;
     document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.region === "ALL"));
     document.querySelectorAll("#conf-checks input, #track-checks input, #tier-checks input").forEach((cb) => {
       cb.checked = true;

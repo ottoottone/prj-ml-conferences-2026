@@ -14,8 +14,9 @@
         <h1>Institutional &amp; Country Contributions</h1>
         <p class="subtitle">
           Fractional author-credit analysis of <strong>20,923 published papers</strong> (120,342 author-slots) across
-          ICLR 2026, ICML 2026, and NeurIPS 2026. Multi-affiliation authors are split equally (<code>1/k</code> per affiliation);
-          each paper sums to exactly <code>1.0</code> across its authors' institutions.
+          ICLR 2026, ICML 2026, and NeurIPS 2026. For a paper with <code>N</code> authors, each author receives
+          <code>1/N</code> credits; an author with <code>K</code> affiliations gives <code>1/(K·N)</code> credits
+          to each institution, so total credits equal the exact number of papers (<code>20,923.00</code>).
         </p>
       </div>
       <div class="header-actions">
@@ -97,8 +98,8 @@
       <div class="filters-footer">
         <div class="toggles">
           <label class="toggle-item">
-            <input type="checkbox" id="hide-unknown" checked />
-            <span>Hide "Unknown / Unaffiliated"</span>
+            <input type="checkbox" id="hide-unknown" />
+            <span>Hide "Unknown / Unaffiliated" (383.58 credits)</span>
           </label>
           <label class="toggle-item" id="eu-bloc-toggle-wrap" style="display:none;">
             <input type="checkbox" id="group-eu-bloc" checked />

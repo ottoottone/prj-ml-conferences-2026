@@ -147,8 +147,8 @@ def main():
             conf_idx[r["conference"]],
             track_idx[r["track"]],
             tier_idx[r["decision_tier"]],
-            round(float(r["fp"]), 5),
-            round(float(r["wa"]), 4),
+            round(float(r["fp"]), 8),
+            round(float(r["wa"]), 6),
             int(r["pc"]),
         ])
 
