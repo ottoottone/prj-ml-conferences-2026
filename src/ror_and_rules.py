@@ -383,6 +383,18 @@ CURATED_METADATA = {
     "Terray Therapeutics": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Monrovia", "institution_type": "company", "ror_id": None},
     "BigHat Biosciences": {"country": "United States", "country_code": "US", "continent": "North America", "city": "San Mateo", "institution_type": "company", "ror_id": None},
     "Prolific": {"country": "United Kingdom", "country_code": "GB", "continent": "Europe", "city": "London", "institution_type": "company", "ror_id": None},
+    "XTX Markets": {"country": "United Kingdom", "country_code": "GB", "continent": "Europe", "city": "London", "institution_type": "company", "ror_id": None},
+    "Pruna AI": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Munich", "institution_type": "company", "ror_id": None},
+    "Flower Labs": {"country": "United Kingdom", "country_code": "GB", "continent": "Europe", "city": "Cambridge", "institution_type": "company", "ror_id": None},
+    "Neural Magic": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Somerville", "institution_type": "company", "ror_id": None},
+    "Applied Intuition": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Mountain View", "institution_type": "company", "ror_id": None},
+    "Eli Lilly": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Indianapolis", "institution_type": "company", "ror_id": "https://ror.org/01qat3289"},
+    "Johnson & Johnson": {"country": "United States", "country_code": "US", "continent": "North America", "city": "New Brunswick", "institution_type": "company", "ror_id": "https://ror.org/03qd7en70"},
+    "AT&T": {"country": "United States", "country_code": "US", "continent": "North America", "city": "Dallas", "institution_type": "company", "ror_id": "https://ror.org/027m58r73"},
+    "Zuse Institute Berlin": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Berlin", "institution_type": "research_institute", "ror_id": "https://ror.org/02hdfes51"},
+    "University of Freiburg": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Freiburg", "institution_type": "education", "ror_id": "https://ror.org/0245cg223"},
+    "University of Potsdam": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Potsdam", "institution_type": "education", "ror_id": "https://ror.org/03bnmw459"},
+    "OpenEuroLLM": {"country": "Germany", "country_code": "DE", "continent": "Europe", "city": "Tübingen", "institution_type": "research_institute", "ror_id": None},
 }
 
 # ---------------------------------------------------------------------------
@@ -1024,14 +1036,14 @@ _add_aliases("KTH Royal Institute of Technology", ["KTH Royal Institute of Techn
 _add_aliases("Qatar Computing Research Institute", ["Qatar Computing Research Institute", "QCRI"])
 _add_aliases("Midea Group", ["Midea Group", "Midea"])
 _add_aliases("Redwood Research", ["Redwood Research"])
-_add_aliases("Prior Labs", ["Prior Labs"])
+_add_aliases("Prior Labs", ["Prior Labs", "PriorLabs", "Prior Labs GmbH"])
 _add_aliases("Lila Sciences", ["Lila Sciences"])
 _add_aliases("Gwangju Institute of Science and Technology", ["Gwangju Institute of Science and Technology", "GIST"])
 _add_aliases("École de technologie supérieure", ["École de technologie supérieure", "ETS Montreal", "ÉTS Montréal"])
 _add_aliases("Thinking Machines Lab", ["Thinking Machines Lab"])
 _add_aliases("University of Illinois Chicago", ["University of Illinois Chicago", "University of Illinois at Chicago", "UIC"])
 _add_aliases("Chan Zuckerberg Biohub", ["Chan Zuckerberg Biohub", "Chan Zuckerberg Biohub Network", "Chan Zuckerberg Initiative"])
-_add_aliases("Meitu", ["Meitu", "Meitu Inc", "Meitu Inc."])
+_add_aliases("Meitu", ["Meitu", "Meitu Inc", "Meitu Inc.", "Beijing Meitu Home Technology Co., Ltd."])
 _add_aliases("Nokia Bell Labs", ["Nokia Bell Labs", "Bell Labs", "Nokia"])
 _add_aliases("University of Vienna", ["University of Vienna", "Universität Wien", "Universität Vienna"])
 _add_aliases("Canva", ["Canva"])
@@ -1053,7 +1065,7 @@ _add_aliases("UiPath", ["UiPath"])
 _add_aliases("Recursion", ["Recursion", "Recursion Pharmaceuticals"])
 _add_aliases("DeepWisdom", ["DeepWisdom"])
 _add_aliases("LawZero", ["LawZero"])
-_add_aliases("AMI Labs", ["AMI Labs", "Advanced Machine Intelligence"])
+_add_aliases("AMI Labs", ["AMI Labs", "AmiLabs", "Advanced Machine Intelligence"])
 _add_aliases("Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)", ["Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)"])
 _add_aliases("Beijing Innovation Center of Humanoid Robotics", ["Beijing Innovation Center of Humanoid Robotics"])
 _add_aliases("Changan Automobile", ["Changan Automobile"])
@@ -1065,6 +1077,32 @@ _add_aliases("AIG", ["AIG"])
 _add_aliases("Terray Therapeutics", ["Terray Therapeutics"])
 _add_aliases("BigHat Biosciences", ["BigHat Biosciences"])
 _add_aliases("Prolific", ["Prolific"])
+_add_aliases("University of Toronto", ["UToronto", "U of Toronto"])
+_add_aliases("Max Planck Society", ["MPI", "MPI Intelligent Systems", "Max Planck Research School for Intelligent Systems", "IMPRS-IS"])
+_add_aliases("MATS (ML Alignment & Theory Scholars)", ["ML Alignment & Theory Scholars", "ML Alignment and Theory Scholars"])
+_add_aliases("Technical University of Berlin", ["TUB", "TU-Berlin"])
+_add_aliases("Zuse Institute Berlin", ["Zuse Institute Berlin", "ZIB"])
+_add_aliases("University of Freiburg", ["University of Freiburg", "Uni Freiburg", "Albert-Ludwigs-Universität Freiburg", "University of Freiburg, Germany"])
+_add_aliases("University of Potsdam", ["University of Potsdam", "Uni Potsdam", "Universität Potsdam"])
+_add_aliases("OpenEuroLLM", ["OpenEuroLLM"])
+_add_aliases("XTX Markets", ["XTX Markets"])
+_add_aliases("Pruna AI", ["Pruna AI"])
+_add_aliases("Flower Labs", ["Flower Labs"])
+_add_aliases("Neural Magic", ["Neural Magic", "Neural Magic, Inc."])
+_add_aliases("Applied Intuition", ["Applied Intuition", "Applied Intuition, Inc."])
+_add_aliases("Eli Lilly", ["Eli Lilly", "Eli Lilly and Company"])
+_add_aliases("Johnson & Johnson", ["Johnson & Johnson", "Johnson and Johnson"])
+_add_aliases("AT&T", ["AT&T", "AT&T Labs", "AT&T Research"])
+_add_aliases("Cisco", ["Cisco Foundation AI"])
+_add_aliases("Vivo", ["vivo Mobile Communication Co., Ltd.", "vivo Mobile Communication Co., Ltd", "vivo Mobile Communication (Hangzhou) Co., Ltd.", "Hangzhou VIVO Information Technology Co., Ltd", "iQOO Software Technology (Shanghai) Co., Ltd."])
+_add_aliases("NTT", ["NTT, Inc."])
+_add_aliases("Lambda", ["Lambda, Inc"])
+_add_aliases("Fujitsu", ["Fujitsu Research and Development Center Co. Ltm.", "Fujitsu Research and Development Center"])
+_add_aliases("China Mobile", ["China Mobile Communications Group Co., Ltd", "China Mobile Communications Group"])
+_add_aliases("China Telecom", ["China Telecom Corporation Ltd. Data&AI Technology Company"])
+_add_aliases("Rutgers University", ["Rutgers University, Newark", "Rutgers University - Newark"])
+_add_aliases("CISPA Helmholtz Center for Information Security", ["SprintML"])
+_add_aliases("ELLIS Institute", ["ELLIS Institute Tuebingen"])
 _add_aliases("Chinese Academy of Sciences", ["Shenzhen Institutes of Advanced Technology", "Shenzhen Institute of Advanced Technology", "Shenyang Institute of Automation", "Academy of Mathematics and Systems Science", "Institute of Software"])
 _add_aliases("Unknown / Unaffiliated", ["Department of Computer Science", "Electrical Engineering & Computer Science Department", "AXXX"])
 
@@ -1456,12 +1494,23 @@ class AffiliationResolver:
         no_cjk = re.sub(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+", " ", frag).strip(" -,:;()")
         if no_cjk and no_cjk != frag:
             cleaned_variants.append(no_cjk)
-        # Expand common abbreviations like "Univ." -> "University"
+        # Expand common abbreviations like "Univ." / "Uni " -> "University"
         exp = re.sub(r"\bUniv\.?\b", "University", frag, flags=re.I)
+        exp = re.sub(r"\bUni\.?\s+of\b", "University of", exp, flags=re.I)
+        exp = re.sub(r"\bUni\.?\s+([A-ZÄÖÜ][a-zäöüß]+)", r"University of \1", exp)
         exp = re.sub(r"\bInst\.?\b", "Institute", exp, flags=re.I)
         exp = re.sub(r"\bTech\.?\b", "Technology", exp, flags=re.I)
         if exp != frag:
             cleaned_variants.append(exp)
+        # Strip trailing corporate legal suffixes (Inc., Ltd., Co., Ltd., LLC, Corp., GmbH)
+        no_corp = re.sub(
+            r",?\s*\b(?:Co\.?,?\s*Ltd\.?|Inc\.?|Ltd\.?|LLC|L\.L\.C\.|Corp\.?|Corporation|Limited|GmbH|AG|SE|Pte\.?\s*Ltd\.?|S\.A\.|PLC)\.?$",
+            "",
+            frag,
+            flags=re.I,
+        ).strip(" ,-")
+        if no_corp and no_corp != frag and len(no_corp) >= 2:
+            cleaned_variants.append(no_corp)
 
         for v in cleaned_variants:
             vk = norm_key(v)
@@ -1534,17 +1583,77 @@ class AffiliationResolver:
     def _is_subunit_only(self, frag: str) -> bool:
         return bool(SUBUNIT_PREFIX_RE.match(frag.strip()))
 
+    # Protected single-institution phrases that legitimately contain '&' or 'and'
+    _PROTECTED_CONJ_RE = re.compile(
+        r"(?:"
+        r"\b(?:A&M|AT&T|R&D|P&G|S&P|L&T|H&M|T&T)\b|"
+        r"\b(?:Science|Sciences|Arts|Posts|Post|Engineering|Computer\s+Science|Electrical\s+Engineering|"
+        r"Weights|Data|Audio|Finance|Economics|Alignment|Health|Agriculture|Information|Electronics|"
+        r"Mathematics|Computing|Technology|Research|Aeronautics|Architecture|Media|Water\s+Resources|"
+        r"Artificial\s+Intelligence|Medicine|Law|Political\s+Science|Industry|Commerce|Management|"
+        r"Johnson|Eli\s+Lilly|Procter|National|Systems|Control|Software|Communication|Communications|"
+        r"Telecommunications|Design|Education|Security|Privacy|Robotics|Statistics|Forestry|Mining|"
+        r"Petroleum|Aerospace|Astronautics|Metallurgy|Materials|Environment|Environmental|Energy|"
+        r"Life|Brain|Cognitive|Behavioral|Social|Human|Public|International|Business|Trade|Hospitality)"
+        r"\s*(?:&|and)\s*"
+        r"(?:Technology|Technologies|Sciences|Science|Telecommunications|Engineering|Computer\s+Science|"
+        r"Biases|AI|Video|Economics|Finance|Theory|Medicine|Forestry|Communication|Communications|"
+        r"Statistics|Information|Research|Development|Astronautics|Design|Education|Robotics|"
+        r"Johnson|Company|Gamble|Systems|Law|Business|Trade|Arts|Humanities|Management|Innovation|"
+        r"Digital\s+Economy|Electric\s+Power|Automation|Control|Computing|Data|Security|Privacy|"
+        r"Society|Policy|Health|Safety|Environment|Sustainability|Applications|Services|Industry)"
+        r"\b)",
+        re.I,
+    )
+
     def _try_split_and_amp(self, frag: str):
-        """Split on ' & ' or ' and ' ONLY if BOTH sides resolve independently to known institutions."""
-        for sep_re in (r"\s+&\s+", r"\s+and\s+"):
-            if re.search(sep_re, frag, re.I):
-                parts = re.split(sep_re, frag, flags=re.I)
-                if len(parts) == 2:
-                    left, right = parts[0].strip(), parts[1].strip()
-                    r1 = self._resolve_single(left, allow_fuzzy=False)
-                    r2 = self._resolve_single(right, allow_fuzzy=False)
-                    if r1 and r2 and r1[0] != r2[0]:
-                        return [left, right]
+        """
+        Split multi-affiliations joined by '&' (including 3+ parts and tight 'A&B') or ' and ',
+        while protecting legitimate single-entity phrases like 'Science & Technology', 'A&M', 'AT&T'.
+        """
+        # If the whole fragment already matches a curated alias or exact ROR org, don't split!
+        fk = norm_key(frag)
+        if fk in CURATED_ALIASES or strip_the(fk) in CURATED_ALIASES or self.ror.lookup_exact(frag):
+            return [frag]
+
+        # Protect known single-institution '&'/'and' phrases with placeholder
+        def _protect(text):
+            return self._PROTECTED_CONJ_RE.sub(
+                lambda m: m.group(0).replace("&", "__AMP__").replace(" and ", " __AND__ ").replace(" AND ", " __AND__ "),
+                text,
+            )
+
+        def _restore(text):
+            return text.replace("__AMP__", "&").replace("__AND__", "and").strip()
+
+        prot = _protect(frag)
+
+        # 1. Split on '&' (both spaced ' & ' and tight 'A&B' like 'MBZUAI&CMU')
+        if "&" in prot:
+            parts = [_restore(p) for p in re.split(r"\s*&\s*", prot) if p.strip()]
+            if len(parts) >= 2:
+                # Split if at least one part resolves to a known org OR all parts look substantial (>= 2 chars)
+                res_hits = [self._resolve_single(p, allow_fuzzy=False) is not None for p in parts]
+                if any(res_hits):
+                    # Recursively check each part for ' and ' too
+                    out = []
+                    for p in parts:
+                        out.extend(self._try_split_and_amp(p))
+                    return out
+
+        # 2. Split on ' and ' (handles 2, 3+ parts whenever >= 1 part resolves AND not a protected phrase)
+        if re.search(r"\s+and\s+", prot, re.I):
+            parts = [_restore(p) for p in re.split(r"\s+and\s+", prot, flags=re.I) if p.strip()]
+            if len(parts) >= 2:
+                res_hits = [self._resolve_single(p, allow_fuzzy=False) is not None for p in parts]
+                # Require at least one resolved org and all parts >= 2 chars (and if only 1 resolves, other part shouldn't be a tiny generic noun)
+                generic_tail = {"technology", "science", "sciences", "engineering", "research", "development", "education", "design", "management", "economics", "finance", "medicine", "arts", "law", "company", "co", "sons", "associates", "partners"}
+                if sum(res_hits) >= 2 or (
+                    sum(res_hits) >= 1
+                    and all(len(p) >= 2 and norm_key(p) not in generic_tail for p in parts)
+                ):
+                    return parts
+
         return [frag]
 
     def _parse_and_resolve_uncached(self, raw_clean: str):
@@ -1552,8 +1661,8 @@ class AffiliationResolver:
         s = raw_clean.replace("DisneyResearch|Studios", "Disney Research Studios")
 
         # Step 1: Does the ENTIRE string resolve cleanly WITHOUT splitting on strong separators?
-        # Be careful: if there are strong multi-affiliation separators (;, |, / with spaces), split first!
-        has_strong_sep = bool(re.search(r";|\|\||\|", s) or re.search(r"\s/\s", s))
+        # Be careful: if there are strong multi-affiliation separators (;, |, / with spaces, ->), split first!
+        has_strong_sep = bool(re.search(r";|\|\||\||->", s) or re.search(r"\s/\s", s))
         if not has_strong_sep:
             # Check if whole string matches a single known institution directly (NOT via broad regex if there is a comma with another institution!)
             # E.g. "Stanford University, Google" would match Google via regex if we weren't careful!
@@ -1573,8 +1682,8 @@ class AffiliationResolver:
                     return [(s, cname, self._get_curated_meta(cname), "ror_to_curated")]
                 return [(s, rh["canonical_name"], rh, "ror_exact")]
 
-        # Step 2: Split on strong separators: ;, ||, |, newline, " / " (or "/" between acronyms/names unless A/S or AI/ML)
-        strong_parts = re.split(r"\s*(?:;|\|\||\||\n|\s+/\s+)\s*", s)
+        # Step 2: Split on strong separators: ;, ||, |, ->, newline, " / "
+        strong_parts = re.split(r"\s*(?:;|\|\||\||->|\n|\s+/\s+)\s*", s)
         # Also split tight "/" like "MIT/Stanford" or "PKU/ByteDance" when neither side is "AI"/"ML"/"S"
         expanded_strong = []
         for p in strong_parts:
