@@ -1136,9 +1136,304 @@ _add_aliases("Transluce", ["Transluce"])
 _add_aliases("Capital Fund Management", ["Capital Fund Management"])
 _add_aliases("Skywork AI", ["Skywork AI"])
 _add_aliases("Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)", ["Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)"])
-_add_aliases("Unknown / Unaffiliated", ["University"])
+
+# Pure subunit / generic-only strings that must NEVER count as a separate affiliation
+# when paired with a real institution (only become Unknown / Unaffiliated if nothing else resolves!)
+NOISE_ONLY_FRAGMENTS = {
+    "department of computer science",
+    "computer science department",
+    "electrical engineering and computer science department",
+    "department of electrical engineering and computer science",
+    "department of electrical and computer engineering",
+    "department of mathematics",
+    "department of statistics",
+    "school of computer science",
+    "school of artificial intelligence",
+    "college of computing",
+    "university",
+    "institute",
+    "research",
+    "ai lab",
+    "axxx",
+    "anonymous",
+    "n a",
+    "none",
+    "null",
+    "unknown",
+}
+
+# Curated email domains for major tech companies, labs, and universities whose email domain
+# differs from or isn't listed in ROR
+CURATED_EMAIL_DOMAINS = {
+    "google.com": "Google",
+    "deepmind.com": "Google",
+    "microsoft.com": "Microsoft",
+    "meta.com": "Meta",
+    "fb.com": "Meta",
+    "amazon.com": "Amazon",
+    "apple.com": "Apple",
+    "nvidia.com": "NVIDIA",
+    "ibm.com": "IBM",
+    "adobe.com": "Adobe",
+    "openai.com": "OpenAI",
+    "anthropic.com": "Anthropic",
+    "scale.com": "Scale AI",
+    "qualcomm.com": "Qualcomm",
+    "qti.qualcomm.com": "Qualcomm",
+    "intel.com": "Intel",
+    "salesforce.com": "Salesforce",
+    "x.ai": "xAI",
+    "huggingface.co": "Hugging Face",
+    "cohere.com": "Cohere",
+    "mistral.ai": "Mistral AI",
+    "snap.com": "Snap",
+    "netflix.com": "Netflix",
+    "uber.com": "Uber",
+    "databricks.com": "Databricks",
+    "snowflake.com": "Snowflake",
+    "amd.com": "AMD",
+    "oracle.com": "Oracle",
+    "cisco.com": "Cisco",
+    "jpmchase.com": "JPMorgan Chase",
+    "jpmorgan.com": "JPMorgan Chase",
+    "waymo.com": "Waymo",
+    "tesla.com": "Tesla",
+    "linkedin.com": "LinkedIn",
+    "servicenow.com": "ServiceNow",
+    "roblox.com": "Roblox",
+    "spotify.com": "Spotify",
+    "sap.com": "SAP",
+    "bosch.com": "Bosch",
+    "siemens.com": "Siemens",
+    "samsung.com": "Samsung",
+    "lgresearch.ai": "LG",
+    "lge.com": "LG",
+    "navercorp.com": "Naver",
+    "naverlabs.com": "Naver",
+    "krafton.com": "Krafton",
+    "sony.com": "Sony",
+    "nec-labs.com": "NEC",
+    "nec.com": "NEC",
+    "ntt.com": "NTT",
+    "ntt-research.com": "NTT",
+    "fujitsu.com": "Fujitsu",
+    "tri.global": "Toyota",
+    "sakana.ai": "Sakana AI",
+    "preferred.jp": "Preferred Networks",
+    "cyberagent.co.jp": "CyberAgent",
+    "alibaba-inc.com": "Alibaba Group",
+    "alibabacloud.com": "Alibaba Group",
+    "bytedance.com": "ByteDance",
+    "tiktok.com": "ByteDance",
+    "tencent.com": "Tencent",
+    "huawei.com": "Huawei",
+    "hisilicon.com": "Huawei",
+    "baidu.com": "Baidu",
+    "antgroup.com": "Ant Group",
+    "kuaishou.com": "Kuaishou",
+    "meituan.com": "Meituan",
+    "xiaomi.com": "Xiaomi",
+    "jd.com": "JD.com",
+    "xiaohongshu.com": "Xiaohongshu",
+    "sensetime.com": "SenseTime",
+    "oppo.com": "OPPO",
+    "lixiang.com": "Li Auto",
+    "deepseek.com": "DeepSeek",
+    "zhipuai.cn": "Zhipu AI",
+    "moonshot.cn": "Moonshot AI",
+    "stepfun.com": "StepFun",
+    "minimax.io": "MiniMax",
+    "netease.com": "NetEase",
+    "didiglobal.com": "Didi Chuxing",
+    "iflytek.com": "iFLYTEK",
+    "vivo.com": "Vivo",
+    "bilibili.com": "Bilibili",
+    "chinamobile.com": "China Mobile",
+    "chinatelecom.cn": "China Telecom",
+    "sea.com": "Sea AI Lab",
+    "shopee.com": "Shopee",
+    "pjlab.org.cn": "Shanghai Artificial Intelligence Laboratory",
+    "baai.ac.cn": "Beijing Academy of Artificial Intelligence",
+    "pcl.ac.cn": "Peng Cheng Laboratory",
+    "bigai.ai": "Beijing Institute for General Artificial Intelligence",
+    "allenai.org": "Allen Institute for AI",
+    "mila.quebec": "Mila - Quebec AI Institute",
+    "vectorinstitute.ai": "Vector Institute",
+    "inria.fr": "Inria",
+    "cnrs.fr": "CNRS",
+    "mpg.de": "Max Planck Society",
+    "mpi-sws.org": "Max Planck Society",
+    "mpi-inf.mpg.de": "Max Planck Society",
+    "cispa.de": "CISPA Helmholtz Center for Information Security",
+    "riken.jp": "RIKEN",
+    "a-star.edu.sg": "A*STAR",
+    "turing.ac.uk": "Alan Turing Institute",
+    "tii.ae": "Technology Innovation Institute",
+    "flatironinstitute.org": "Flatiron Institute",
+    "broadinstitute.org": "Broad Institute",
+    "csiro.au": "CSIRO",
+    "dfki.de": "DFKI",
+    "fraunhofer.de": "Fraunhofer Society",
+    "idiap.ch": "Idiap Research Institute",
+    "ist.ac.at": "ISTA (Institute of Science and Technology Austria)",
+    "priorlabs.ai": "Prior Labs",
+    "insait.ai": "INSAIT",
+    "together.xyz": "Together AI",
+    "together.ai": "Together AI",
+    "capitalone.com": "Capital One",
+    "instadeep.com": "InstaDeep",
+    "criteo.com": "Criteo",
+    "bloomberg.net": "Bloomberg",
+    "jetbrains.com": "JetBrains",
+    "sambanova.ai": "SambaNova Systems",
+    "eleuther.ai": "EleutherAI",
+    "kyutai.org": "Kyutai",
+    "valeo.com": "Valeo",
+    "canva.com": "Canva",
+    "aleph-alpha.com": "Aleph Alpha",
+    "liquid.ai": "Liquid AI",
+    "ethz.ch": "ETH Zurich",
+    "epfl.ch": "EPFL",
+    "mit.edu": "Massachusetts Institute of Technology",
+    "stanford.edu": "Stanford University",
+    "cmu.edu": "Carnegie Mellon University",
+    "berkeley.edu": "University of California, Berkeley",
+    "ucla.edu": "University of California, Los Angeles",
+    "ucsd.edu": "University of California, San Diego",
+    "ucsb.edu": "University of California, Santa Barbara",
+    "uci.edu": "University of California, Irvine",
+    "ucdavis.edu": "University of California, Davis",
+    "ucsc.edu": "University of California, Santa Cruz",
+    "ucr.edu": "University of California, Riverside",
+    "ucsf.edu": "University of California, San Francisco",
+    "illinois.edu": "University of Illinois Urbana-Champaign",
+    "gatech.edu": "Georgia Institute of Technology",
+    "nyu.edu": "New York University",
+    "princeton.edu": "Princeton University",
+    "harvard.edu": "Harvard University",
+    "columbia.edu": "Columbia University",
+    "uw.edu": "University of Washington",
+    "washington.edu": "University of Washington",
+    "umich.edu": "University of Michigan",
+    "cornell.edu": "Cornell University",
+    "upenn.edu": "University of Pennsylvania",
+    "utexas.edu": "The University of Texas at Austin",
+    "usc.edu": "University of Southern California",
+    "jhu.edu": "Johns Hopkins University",
+    "purdue.edu": "Purdue University",
+    "yale.edu": "Yale University",
+    "umd.edu": "University of Maryland, College Park",
+    "wisc.edu": "University of Wisconsin-Madison",
+    "tamu.edu": "Texas A&M University",
+    "osu.edu": "The Ohio State University",
+    "uchicago.edu": "University of Chicago",
+    "duke.edu": "Duke University",
+    "northwestern.edu": "Northwestern University",
+    "unc.edu": "University of North Carolina at Chapel Hill",
+    "virginia.edu": "University of Virginia",
+    "psu.edu": "Pennsylvania State University",
+    "vt.edu": "Virginia Tech",
+    "caltech.edu": "California Institute of Technology",
+    "umass.edu": "University of Massachusetts Amherst",
+    "rutgers.edu": "Rutgers University",
+    "northeastern.edu": "Northeastern University",
+    "umn.edu": "University of Minnesota",
+    "ucf.edu": "University of Central Florida",
+    "utoronto.ca": "University of Toronto",
+    "toronto.edu": "University of Toronto",
+    "uwaterloo.ca": "University of Waterloo",
+    "ubc.ca": "University of British Columbia",
+    "mcgill.ca": "McGill University",
+    "umontreal.ca": "Université de Montréal",
+    "ualberta.ca": "University of Alberta",
+    "ox.ac.uk": "University of Oxford",
+    "cam.ac.uk": "University of Cambridge",
+    "imperial.ac.uk": "Imperial College London",
+    "ucl.ac.uk": "University College London",
+    "ed.ac.uk": "University of Edinburgh",
+    "kcl.ac.uk": "King's College London",
+    "tum.de": "Technical University of Munich",
+    "lmu.de": "LMU Munich",
+    "uni-tuebingen.de": "University of Tübingen",
+    "uni-saarland.de": "Saarland University",
+    "uni-freiburg.de": "University of Freiburg",
+    "tu-berlin.de": "Technical University of Berlin",
+    "hu-berlin.de": "Humboldt-Universität zu Berlin",
+    "rwth-aachen.de": "RWTH Aachen University",
+    "kit.edu": "Karlsruhe Institute of Technology",
+    "u-tokyo.ac.jp": "The University of Tokyo",
+    "nii.ac.jp": "National Institute of Informatics",
+    "kaist.ac.kr": "KAIST",
+    "snu.ac.kr": "Seoul National University",
+    "yonsei.ac.kr": "Yonsei University",
+    "korea.ac.kr": "Korea University",
+    "postech.ac.kr": "POSTECH",
+    "skku.edu": "Sungkyunkwan University",
+    "nus.edu.sg": "National University of Singapore",
+    "ntu.edu.sg": "Nanyang Technological University",
+    "smu.edu.sg": "Singapore Management University",
+    "sutd.edu.sg": "Singapore University of Technology and Design",
+    "cuhk.edu.hk": "The Chinese University of Hong Kong",
+    "cuhk.edu.cn": "The Chinese University of Hong Kong, Shenzhen",
+    "ust.hk": "The Hong Kong University of Science and Technology",
+    "hkust-gz.edu.cn": "The Hong Kong University of Science and Technology (Guangzhou)",
+    "hku.hk": "The University of Hong Kong",
+    "cityu.edu.hk": "City University of Hong Kong",
+    "polyu.edu.hk": "The Hong Kong Polytechnic University",
+    "hkbu.edu.hk": "Hong Kong Baptist University",
+    "tsinghua.edu.cn": "Tsinghua University",
+    "pku.edu.cn": "Peking University",
+    "zju.edu.cn": "Zhejiang University",
+    "sjtu.edu.cn": "Shanghai Jiao Tong University",
+    "ustc.edu.cn": "University of Science and Technology of China",
+    "fudan.edu.cn": "Fudan University",
+    "nju.edu.cn": "Nanjing University",
+    "hit.edu.cn": "Harbin Institute of Technology",
+    "buaa.edu.cn": "Beihang University",
+    "ruc.edu.cn": "Renmin University of China",
+    "hust.edu.cn": "Huazhong University of Science and Technology",
+    "whu.edu.cn": "Wuhan University",
+    "xjtu.edu.cn": "Xi'an Jiaotong University",
+    "sysu.edu.cn": "Sun Yat-sen University",
+    "uestc.edu.cn": "University of Electronic Science and Technology of China",
+    "bit.edu.cn": "Beijing Institute of Technology",
+    "bupt.edu.cn": "Beijing University of Posts and Telecommunications",
+    "nwpu.edu.cn": "Northwestern Polytechnical University",
+    "tongji.edu.cn": "Tongji University",
+    "seu.edu.cn": "Southeast University",
+    "tju.edu.cn": "Tianjin University",
+    "ecnu.edu.cn": "East China Normal University",
+    "xmu.edu.cn": "Xiamen University",
+    "scut.edu.cn": "South China University of Technology",
+    "nudt.edu.cn": "National University of Defense Technology",
+    "westlake.edu.cn": "Westlake University",
+    "shanghaitech.edu.cn": "ShanghaiTech University",
+    "sustech.edu.cn": "Southern University of Science and Technology",
+    "xidian.edu.cn": "Xidian University",
+    "scu.edu.cn": "Sichuan University",
+    "nankai.edu.cn": "Nankai University",
+    "bnu.edu.cn": "Beijing Normal University",
+    "ucas.ac.cn": "University of Chinese Academy of Sciences",
+    "ia.ac.cn": "Chinese Academy of Sciences",
+    "ict.ac.cn": "Chinese Academy of Sciences",
+    "iscas.ac.cn": "Chinese Academy of Sciences",
+    "iie.ac.cn": "Chinese Academy of Sciences",
+    "siat.ac.cn": "Chinese Academy of Sciences",
+    "amss.ac.cn": "Chinese Academy of Sciences",
+    "mbzuai.ac.ae": "Mohamed bin Zayed University of Artificial Intelligence",
+    "kaust.edu.sa": "King Abdullah University of Science and Technology",
+    "technion.ac.il": "Technion - Israel Institute of Technology",
+    "tau.ac.il": "Tel Aviv University",
+    "tauex.tau.ac.il": "Tel Aviv University",
+}
+
+GENERIC_EMAIL_PROVIDERS = {
+    "gmail.com", "googlemail.com", "yahoo.com", "hotmail.com", "outlook.com", "live.com",
+    "icloud.com", "me.com", "proton.me", "protonmail.com", "qq.com", "163.com", "126.com",
+    "sina.com", "foxmail.com", "yeah.net", "aliyun.com", "naver.com", "daum.net", "hanmail.net",
+    "yandex.ru", "mail.ru", "gmx.de", "web.de", "aol.com", "pm.me", "fastmail.com", "hey.com",
+}
 _add_aliases("Chinese Academy of Sciences", ["Shenzhen Institutes of Advanced Technology", "Shenzhen Institute of Advanced Technology", "Shenyang Institute of Automation", "Academy of Mathematics and Systems Science", "Institute of Software"])
-_add_aliases("Unknown / Unaffiliated", ["Department of Computer Science", "Electrical Engineering & Computer Science Department", "AXXX"])
 
 
 # ---------------------------------------------------------------------------
@@ -1273,6 +1568,7 @@ class RORIndex:
         self.by_id = {}
         self.name_to_records = defaultdict(list)
         self.acronym_to_records = defaultdict(list)
+        self.domain_to_records = defaultdict(list)
 
         for rec in records:
             if rec.get("status") != "active":
@@ -1334,6 +1630,11 @@ class RORIndex:
                 if ak and len(ak) >= 3:
                     self.acronym_to_records[ak].append(meta)
 
+            for dom in rec.get("domains") or []:
+                dclean = dom.strip().lower().lstrip("www.")
+                if dclean:
+                    self.domain_to_records[dclean].append(meta)
+
         # Pick best candidate for each exact name key
         self.exact_name_map = {}
         for k, recs in self.name_to_records.items():
@@ -1347,6 +1648,12 @@ class RORIndex:
             if len(ak) >= 4 and len(recs) == 1:
                 self.safe_acronym_map[ak] = recs[0]
 
+        # Best record per email/web domain
+        self.domain_map = {}
+        for dom, recs in self.domain_to_records.items():
+            recs.sort(key=lambda r: (r["prio"], -r["num_names"], len(r["canonical_name"])))
+            self.domain_map[dom] = recs[0]
+
         # Prepare list of keys for controlled fuzzy search (only keys len >= 14)
         self.fuzzy_keys = [k for k in self.exact_name_map.keys() if len(k) >= 14]
         self.fuzzy_cache = {}
@@ -1357,6 +1664,27 @@ class RORIndex:
             if t in types:
                 return "research_institute" if t == "facility" else t
         return "other"
+
+    def lookup_domain(self, domain: str):
+        """Resolve an email domain (e.g. 'inf.ethz.ch' or 'cs.toronto.edu') by peeling subdomains."""
+        if not domain:
+            return None
+        dom = domain.strip().lower().rstrip(".,;)}>]\"'")
+        if "@" in dom:
+            dom = dom.rsplit("@", 1)[-1]
+        if not dom or "." not in dom or dom in GENERIC_EMAIL_PROVIDERS:
+            return None
+        parts = dom.split(".")
+        # Try full domain then progressively strip leading subdomains (keep at least 2 labels, or 3 for .ac.uk/.edu.cn/.co.jp etc.)
+        for i in range(0, len(parts) - 1):
+            cand = ".".join(parts[i:])
+            if cand in GENERIC_EMAIL_PROVIDERS:
+                return None
+            if cand in CURATED_EMAIL_DOMAINS:
+                return ("curated", CURATED_EMAIL_DOMAINS[cand])
+            if cand in self.domain_map:
+                return ("ror", self.domain_map[cand])
+        return None
 
     def lookup_exact(self, text: str):
         k = norm_key(text)
@@ -1472,7 +1800,7 @@ class AffiliationResolver:
         if not frag:
             return None
         k = norm_key(frag)
-        if not k or k in GEO_NOISE or len(k) <= 1:
+        if not k or k in GEO_NOISE or k in NOISE_ONLY_FRAGMENTS or len(k) <= 1:
             return None
 
         cache_key = (k, allow_fuzzy)
@@ -1792,6 +2120,9 @@ class AffiliationResolver:
         seen_canon = set()
         unmatched_frags = []
         for frag in raw_fragments:
+            fk = norm_key(frag)
+            if not fk or fk in GEO_NOISE or fk in NOISE_ONLY_FRAGMENTS or len(fk) <= 1:
+                continue
             hit = self._resolve_single(frag, allow_fuzzy=True)
             if hit:
                 cname, meta, method = hit
@@ -1799,10 +2130,7 @@ class AffiliationResolver:
                     seen_canon.add(cname)
                     resolved.append((frag, cname, meta, method))
             else:
-                # Keep unmatched non-noise fragments
-                fk = norm_key(frag)
-                if fk and fk not in GEO_NOISE and len(fk) >= 2:
-                    unmatched_frags.append(frag)
+                unmatched_frags.append(frag)
 
         # If we ALREADY resolved >= 1 real institution and the unmatched fragment looks like a subunit/lab/team name, drop the noise fragment!
         if resolved and unmatched_frags:

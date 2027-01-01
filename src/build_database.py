@@ -22,12 +22,21 @@ from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
 
+from unidecode import unidecode
+
 from src.ror_and_rules import AffiliationResolver, RORIndex, basic_clean
 
 ROOT = Path("/home/opc/ml_conferences_2026")
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "processed"
 DB_PATH = OUT_DIR / "ml_conferences_2026.db"
+ENRICHMENT_CACHE_PATH = RAW_DIR / "enrichment_cache_2026.json"
+
+
+def norm_author_key(name: str) -> str:
+    s = unidecode(basic_clean(name)).lower()
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 CONFERENCES_META = [
     {
@@ -375,6 +384,24 @@ def ingest_papers():
 
     papers_df = pd.DataFrame(paper_rows)
     authors_df = pd.DataFrame(author_rows)
+
+    # Apply recovered affiliations (ACL PDF headers/footnotes/emails + coauthor-verified 2026 DB + OpenAlex/arXiv)
+    if ENRICHMENT_CACHE_PATH.exists():
+        with open(ENRICHMENT_CACHE_PATH, "r", encoding="utf-8") as f:
+            enrich_map = json.load(f)
+        applied = 0
+        new_affs = []
+        for pid, aname, raw_aff in zip(authors_df["paper_id"], authors_df["author_name"], authors_df["raw_affiliation"]):
+            if not raw_aff or not raw_aff.strip():
+                rec = enrich_map.get(f"{pid}||{norm_author_key(aname)}")
+                if rec:
+                    new_affs.append(rec)
+                    applied += 1
+                    continue
+            new_affs.append(raw_aff)
+        authors_df["raw_affiliation"] = new_affs
+        print(f"Applied {applied:,} recovered missing affiliations from {ENRICHMENT_CACHE_PATH.name}")
+
     authors_df.insert(0, "paper_author_id", range(1, len(authors_df) + 1))
 
     print("Excluded non-proceedings / frontmatter / placeholder rows:", excluded_counts)
